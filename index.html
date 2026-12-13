@@ -3,826 +3,1177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRAMMAR GAUNTLET: Indiana Grade 6 ELA Arena</title>
+  <title>Indiana Grade 6 ELA Grammar Study & Reteaching Studio</title>
   <style>
     :root {
-      --bg-dark: #090d16;
-      --bg-panel: #111827;
-      --bg-card: #1e293b;
-      --gold: #facc15;
-      --gold-dark: #ca8a04;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --purple: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #93c5fd;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fcd34d;
+      --emerald: #15803d;
+      --emerald-light: #f0fdf4;
+      --emerald-border: #86efac;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --rose-border: #fda4af;
     }
 
     * {
       box-sizing: border-box;
-      user-select: none;
     }
 
     body {
       margin: 0;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #1e293b 0%, var(--bg-dark) 75%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
+      background: var(--bg-page);
+      color: var(--navy);
+      line-height: 1.55;
+      padding: 18px 14px 48px;
     }
 
-    .arena-shell {
-      width: 100%;
+    .studio-shell {
       max-width: 960px;
-      background: rgba(17, 24, 39, 0.94);
-      border: 2px solid rgba(250, 204, 21, 0.35);
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(250, 204, 21, 0.12);
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
     }
 
-    .top-bar {
+    /* Header */
+    .studio-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 22px 26px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 18px 24px;
-      background: linear-gradient(90deg, #0f172a, #1e1b4b, #0f172a);
-      border-bottom: 2px solid rgba(250, 204, 21, 0.3);
+      gap: 14px;
     }
 
-    .brand-tag {
-      font-size: 11px;
+    .header-kicker {
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      letter-spacing: 0.14em;
+      color: #93c5fd;
+      margin-bottom: 4px;
     }
 
-    .brand-title {
-      margin: 2px 0 0;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      color: #fff;
-      text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+    .header-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
-    .hud-group {
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
     }
 
-    .hud-pill {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
+    .btn-header {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 10px;
       padding: 8px 14px;
       font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hud-pill span.val {
-      color: var(--gold);
-      font-size: 15px;
-    }
-
-    .btn-sound {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #bae6fd;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-sound:hover {
-      background: rgba(56, 189, 248, 0.28);
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
-    .screen {
-      padding: 28px 24px 32px;
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge-count {
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .badge-count {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .panel {
+      padding: 24px 26px 30px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .intro-hero {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 24px;
-    }
-
-    .intro-hero h2 {
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--gold);
-      margin: 0 0 10px;
-    }
-
-    .intro-hero p {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .standards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-
-    .std-card {
-      background: var(--bg-card);
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 16px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .std-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(250, 204, 21, 0.55);
-    }
-
-    .std-card.selected {
-      border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.16), rgba(30, 41, 59, 0.95));
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
-    }
-
-    .std-code {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.2);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      letter-spacing: 0.06em;
-    }
-
-    .std-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 6px;
-      color: #fff;
-    }
-
-    .std-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.4;
-    }
-
-    .player-setup {
+    /* Standard Filter Pills */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .player-input {
-      background: #0f172a;
-      border: 2px solid rgba(250, 204, 21, 0.4);
-      border-radius: 12px;
-      padding: 12px 16px;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      width: 260px;
-      text-align: center;
-    }
-
-    .player-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 8px;
-      background: linear-gradient(180deg, #facc15, #eab308);
-      color: #090d16;
-      border: none;
-      border-radius: 16px;
-      padding: 16px 34px;
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 0 #854d0e;
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.07);
-    }
-
-    .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 3px 0 #854d0e;
-    }
-
-    .center-row {
-      text-align: center;
-    }
-
-    /* Gameplay Styles */
-    .round-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      margin-bottom: 20px;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .q-badge {
-      background: var(--gold);
-      color: #090d16;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .std-pill {
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.55);
-      color: #e9d5ff;
-      font-size: 12px;
+    .filter-label {
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 5px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .filter-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--slate);
       border-radius: 999px;
-    }
-
-    .timer-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--emerald), var(--gold));
-      transition: width 0.25s linear, background 0.25s ease;
-    }
-
-    .timer-fill.danger {
-      background: linear-gradient(90deg, #ef4444, #f97316);
-    }
-
-    .question-box {
-      background: linear-gradient(180deg, #1e293b, #0f172a);
-      border: 2px solid rgba(56, 189, 248, 0.35);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .prompt-directive {
+      padding: 7px 14px;
       font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      margin-bottom: 10px;
-    }
-
-    .sentence-display {
-      font-size: 22px;
       font-weight: 700;
-      line-height: 1.55;
-      color: #fff;
-    }
-
-    .sentence-display em,
-    .sentence-display u {
-      color: var(--gold);
-      font-style: normal;
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 4px;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .option-btn {
-      background: var(--bg-card);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 16px 18px;
-      color: #fff;
-      font-size: 17px;
-      font-weight: 700;
-      text-align: left;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-      background: #27354f;
-      transform: translateY(-2px);
+    .filter-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .option-btn:disabled {
-      cursor: default;
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
-    .option-key {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(250, 204, 21, 0.18);
-      color: var(--gold);
-      font-weight: 900;
+    /* Study Guide / Anchor Cards */
+    .guide-intro {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
       font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      color: #1e3a8a;
     }
 
-    .option-btn.correct {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.25);
+    .anchor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
-    .option-btn.correct .option-key {
-      background: var(--emerald);
-      color: #052e16;
-    }
-
-    .option-btn.wrong {
-      border-color: var(--rose);
-      background: rgba(244, 63, 94, 0.24);
-    }
-
-    .option-btn.wrong .option-key {
-      background: var(--rose);
-      color: #fff;
-    }
-
-    .feedback-banner {
+    .anchor-card {
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-      font-size: 15px;
-      line-height: 1.45;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      padding: 20px;
+      background: #ffffff;
     }
 
-    .feedback-banner.ok {
-      background: rgba(16, 185, 129, 0.18);
-      border: 2px solid rgba(16, 185, 129, 0.6);
-      color: #d1fae5;
-    }
-
-    .feedback-banner.bad {
-      background: rgba(244, 63, 94, 0.18);
-      border: 2px solid rgba(244, 63, 94, 0.6);
-      color: #ffe4e6;
-    }
-
-    .feedback-title {
-      font-weight: 900;
-      font-size: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .action-bar {
+    .anchor-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .btn-hint {
-      background: rgba(168, 85, 247, 0.2);
-      border: 1px solid rgba(168, 85, 247, 0.6);
-      color: #f3e8ff;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13px;
+    .std-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e40af;
+      font-size: 11.5px;
       font-weight: 800;
-      cursor: pointer;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
     }
 
-    .btn-hint:hover:not(:disabled) {
-      background: rgba(168, 85, 247, 0.35);
+    .anchor-card h3 {
+      margin: 4px 0 8px;
+      font-size: 18px;
+      color: var(--navy);
     }
 
-    .btn-hint:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .rule-summary {
+      font-size: 14.5px;
+      color: var(--slate);
+      margin: 0 0 12px;
     }
 
-    .hint-callout {
-      background: rgba(168, 85, 247, 0.15);
-      border-left: 4px solid var(--purple);
+    .memory-trick {
+      background: var(--amber-light);
+      border-left: 4px solid #f59e0b;
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 13.5px;
-      color: #f3e8ff;
+      color: #78350f;
       margin-bottom: 14px;
     }
 
-    /* Results Screen */
-    .result-card {
-      text-align: center;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 28px 20px;
-      margin-bottom: 22px;
-    }
-
-    .rank-badge {
-      display: inline-block;
-      background: var(--gold);
-      color: #090d16;
-      font-weight: 900;
-      font-size: 13px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 10px;
-    }
-
-    .result-card h2 {
-      font-size: 32px;
-      margin: 4px 0 8px;
-      color: #fff;
-    }
-
-    .stats-row {
+    .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
-      margin: 20px 0;
+      margin-bottom: 14px;
     }
 
-    .stat-box {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .stat-box .num {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .stat-box .lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .review-list {
-      text-align: left;
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .review-item {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      border-radius: 12px;
+    .example-box {
+      border-radius: 10px;
       padding: 12px 14px;
       font-size: 13.5px;
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+    .example-box.correct {
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #14532d;
     }
 
-    .shake {
-      animation: shake 0.35s ease;
+    .example-box.incorrect {
+      background: var(--rose-light);
+      border: 1px solid var(--rose-border);
+      color: #881337;
+    }
+
+    .example-label {
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .btn-practice-topic {
+      background: var(--bg-subtle);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-practice-topic:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Guided Practice Workspace */
+    .practice-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .lesson-drawer {
+      background: var(--teal-light);
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #134e4a;
+    }
+
+    .lesson-drawer-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prompt-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-step-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .prompt-sentence {
+      font-size: 19.5px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    .prompt-sentence u {
+      color: #b91c1c;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      background: #fee2e2;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-light);
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-retry-wrong {
+      border-color: #f59e0b;
+      background: var(--amber-light);
+      opacity: 0.78;
+    }
+
+    .choice-btn.is-retry-wrong .choice-letter {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .choice-btn.is-final-wrong {
+      border-color: var(--rose);
+      background: var(--rose-light);
+    }
+
+    .choice-btn.is-final-wrong .choice-letter {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Coaching & Reteaching Feedback Box */
+    .coach-box {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+    }
+
+    .coach-box.retry {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+    }
+
+    .coach-box.mastered {
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #14532d;
+    }
+
+    .coach-box.reteach {
+      background: var(--rose-light);
+      border: 1px solid var(--rose-border);
+      color: #881337;
+    }
+
+    .coach-heading {
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .coach-rule-detail {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 13.5px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--slate);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--slate);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+
+    /* Mastery & Reteach Dashboard */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .mastery-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--bg-subtle);
+    }
+
+    .mastery-card h4 {
+      margin: 6px 0 4px;
+      font-size: 15px;
+    }
+
+    .mastery-pct {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .mastery-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .missed-card {
+      border: 1px solid var(--rose-border);
+      background: var(--rose-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .studio-shell {
+        box-shadow: none;
+        border: none;
+      }
+      .header-actions, .nav-tabs, .filter-bar, .btn-practice-topic {
+        display: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="arena-shell">
-    <div class="top-bar">
+  <div class="studio-shell">
+    <!-- HEADER -->
+    <header class="studio-header">
       <div>
-        <div class="brand-tag">Mr. Schwager's 6th Grade ELA · Indiana ILEARN Prep</div>
-        <h1 class="brand-title">GRAMMAR GAUNTLET</h1>
+        <div class="header-kicker">Mr. Schwager's 6th Grade ELA · Indiana Standards 6.W.6 &amp; 6.W.7</div>
+        <h1 class="header-title">Grammar Study &amp; Reteaching Studio</h1>
+        <p class="header-sub">Self-paced mini-lessons, 2-try guided coaching, and targeted concept review</p>
       </div>
-      <div class="hud-group">
-        <div class="hud-pill">Score: <span class="val" id="hudScore">0</span></div>
-        <div class="hud-pill">Streak: <span class="val" id="hudStreak">0</span>🔥</div>
-        <div class="hud-pill">Mastery: <span class="val" id="hudAccuracy">100%</span></div>
-        <button type="button" class="btn-sound" id="btnSound">🔊 SFX: ON</button>
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnPrintGuide">🖨️ Print Study Guide</button>
+        <button type="button" class="btn-header" id="btnResetProgress">↺ Reset Progress</button>
       </div>
-    </div>
+    </header>
 
-    <!-- START / STANDARD SELECTOR SCREEN -->
-    <div id="screenStart" class="screen">
-      <div class="intro-hero">
-        <h2>Step Into the Grammar Arena</h2>
-        <p>
-          Master Indiana 6th Grade ELA Conventions &amp; Grammar standards (<strong>6.W.6.1 &amp; 6.W.6.2</strong>).
-          Pick a specific standard focus or run the full ILEARN All-Standards Gauntlet!
-        </p>
+    <!-- MODE TABS -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="study">
+        📘 1. Study Guide &amp; Rules
+      </button>
+      <button type="button" class="tab-btn" data-tab="practice">
+        ✍️ 2. Guided Practice <span class="badge-count" id="tabPracticeCount">50</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="reteach">
+        🎯 3. Mastery &amp; Reteach <span class="badge-count" id="tabReteachCount">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: STUDY GUIDE & ANCHOR CHARTS -->
+    <section id="panelStudy" class="panel">
+      <div class="guide-intro">
+        <strong>How to use this Study Guide:</strong> Review the rules, memory tricks, and side-by-side examples below before starting Guided Practice—or click <em>"Practice This Skill"</em> on any card to work on just that standard.
       </div>
 
-      <div class="standards-grid" id="standardsGrid">
-        <div class="std-card selected" data-filter="ALL">
-          <span class="std-code">ALL STANDARDS</span>
-          <h3 class="std-title">ILEARN Full Gauntlet</h3>
-          <p class="std-desc">Mixed 12-question championship run covering pronouns, commas, parentheses, dashes, and spelling.</p>
+      <div class="filter-bar" id="studyFilters">
+        <span class="filter-label">Standard:</span>
+        <button type="button" class="filter-pill active" data-std="ALL">All Indiana 6th Grade Rules</button>
+        <button type="button" class="filter-pill" data-std="6.W.6-PRO">6.W.6 · Pronouns</button>
+        <button type="button" class="filter-pill" data-std="6.W.6-SEN">6.W.6 · Sentence Types &amp; Fixes</button>
+        <button type="button" class="filter-pill" data-std="6.W.7-NON">6.W.7 · Commas, Dashes &amp; Parentheses</button>
+        <button type="button" class="filter-pill" data-std="6.W.7-CON">6.W.7 · Semicolons, Colons &amp; Usage</button>
+      </div>
+
+      <div class="anchor-grid" id="anchorGrid"></div>
+    </section>
+
+    <!-- TAB 2: GUIDED PRACTICE (2-TRY SCAFFOLDED COACHING) -->
+    <section id="panelPractice" class="panel hidden">
+      <div class="filter-bar" id="practiceFilters">
+        <span class="filter-label">Focus Area:</span>
+        <button type="button" class="filter-pill active" data-std="ALL">All 50 Questions</button>
+        <button type="button" class="filter-pill" data-std="6.W.6-PRO">6.W.6 · Pronouns (14)</button>
+        <button type="button" class="filter-pill" data-std="6.W.6-SEN">6.W.6 · Sentences (13)</button>
+        <button type="button" class="filter-pill" data-std="6.W.7-NON">6.W.7 · Nonrestrictive (12)</button>
+        <button type="button" class="filter-pill" data-std="6.W.7-CON">6.W.7 · Mechanics (11)</button>
+        <button type="button" class="filter-pill hidden" id="pillReteachOnly" data-std="RETEACH">🔁 Missed Items Only</button>
+      </div>
+
+      <div class="practice-status-bar">
+        <span id="practiceCounter">Item 1 of 50</span>
+        <span id="practiceSkillTag" style="color: var(--primary);">IN 6.W.6 · Pronouns</span>
+        <span id="practiceScoreSummary">First-Try Mastery: 0/0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="practiceProgressBar" style="width: 0%;"></div>
+      </div>
+
+      <!-- Collapsible Rule Helper -->
+      <div id="ruleHelperDrawer" class="lesson-drawer hidden">
+        <div class="lesson-drawer-title">📘 Quick Rule Check</div>
+        <div id="ruleHelperBody"></div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-step-tag" id="promptDirective">Read carefully and select the best revision</div>
+        <div class="prompt-sentence" id="promptSentence">Loading...</div>
+      </div>
+
+      <div class="choices-list" id="choicesList"></div>
+
+      <div id="coachBox" class="coach-box hidden">
+        <div class="coach-heading" id="coachHeading"></div>
+        <div id="coachBody"></div>
+        <div class="coach-rule-detail hidden" id="coachRuleDetail"></div>
+      </div>
+
+      <div class="controls-row">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn-secondary" id="btnToggleRule">📘 Show Rule &amp; Clue</button>
+          <button type="button" class="btn-secondary" id="btnPrevItem">← Previous</button>
         </div>
-        <div class="std-card" data-filter="6.W.6.1a">
-          <span class="std-code">IN 6.W.6.1a</span>
-          <h3 class="std-title">Pronoun Case &amp; Intensive</h3>
-          <p class="std-desc">Subjective, objective, possessive pronouns, intensive pronouns (myself/themselves), and vague antecedents.</p>
-        </div>
-        <div class="std-card" data-filter="6.W.6.1b">
-          <span class="std-code">IN 6.W.6.1b</span>
-          <h3 class="std-title">Verb Shifts &amp; Consistency</h3>
-          <p class="std-desc">Eliminate inappropriate shifts in verb tense, number, and person across clauses.</p>
-        </div>
-        <div class="std-card" data-filter="6.W.6.2a">
-          <span class="std-code">IN 6.W.6.2a</span>
-          <h3 class="std-title">Commas, Parentheses &amp; Dashes</h3>
-          <p class="std-desc">Set off nonrestrictive/parenthetical elements cleanly using commas, parentheses, or dashes.</p>
-        </div>
-        <div class="std-card" data-filter="6.W.6.2b">
-          <span class="std-code">IN 6.W.6.2b</span>
-          <h3 class="std-title">Sentence Variety &amp; Spelling</h3>
-          <p class="std-desc">Correctly punctuate compound/complex sentences and master 6th-grade high-frequency spelling.</p>
-        </div>
+        <button type="button" class="btn-primary" id="btnNextItem">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTERY & RETEACHING REPORT -->
+    <section id="panelReteach" class="panel hidden">
+      <div class="guide-intro" style="background: var(--teal-light); border-color: #99f6e4; color: #134e4a;">
+        <strong>Reteaching &amp; Progress Check:</strong> Track accuracy across each Indiana Grade 6 standard. Any question missed on the first try is automatically saved below so students can review the rule and retry it.
       </div>
 
-      <div class="player-setup">
-        <input
-          type="text"
-          id="playerNameInput"
-          class="player-input"
-          placeholder="Enter Challenger Name..."
-          maxlength="24"
-        />
+      <div class="mastery-grid" id="masteryGrid"></div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <h3 style="margin: 0;">Items Flagged for Reteaching (<span id="reteachListCount">0</span>)</h3>
+        <button type="button" class="btn-primary hidden" id="btnStartReteachSession">🔁 Practice Flagged Items Now</button>
       </div>
 
-      <div class="center-row">
-        <button type="button" class="btn-primary" id="btnStart">⚡ Start 12-Question Run</button>
-      </div>
-    </div>
-
-    <!-- GAMEPLAY SCREEN -->
-    <div id="screenPlay" class="screen hidden">
-      <div class="round-meta">
-        <span class="q-badge" id="qCounter">Question 1 of 12</span>
-        <span class="std-pill" id="qStandard">IN 6.W.6.1a · Pronouns</span>
-        <span class="hud-pill" style="padding: 4px 12px; font-size: 12px;">
-          Clock: <span class="val" id="qTimerText">20s</span>
-        </span>
-      </div>
-
-      <div class="timer-track">
-        <div class="timer-fill" id="timerFill"></div>
-      </div>
-
-      <div class="question-box" id="questionBox">
-        <div class="prompt-directive" id="qDirective">Choose the correct revision</div>
-        <div class="sentence-display" id="qSentence">Loading sentence...</div>
-      </div>
-
-      <div id="hintBox" class="hint-callout hidden"></div>
-
-      <div class="options-grid" id="optionsGrid"></div>
-
-      <div id="feedbackBanner" class="feedback-banner hidden">
-        <div class="feedback-title" id="feedbackTitle"></div>
-        <div id="feedbackText"></div>
-      </div>
-
-      <div class="action-bar">
-        <button type="button" class="btn-hint" id="btnHint">💡 Use Grammar Hint (3 left)</button>
-        <button type="button" class="btn-primary hidden" id="btnNext">Next Question ➔</button>
-      </div>
-    </div>
-
-    <!-- RESULTS SCREEN -->
-    <div id="screenResults" class="screen hidden">
-      <div class="result-card">
-        <div class="rank-badge" id="resultRank">GRAMMAR CHAMPION</div>
-        <h2 id="resultHeadline">Challenger Complete!</h2>
-        <p style="color: var(--text-muted); margin: 0;" id="resultSub">
-          Indiana Grade 6 ELA Conventions &amp; Grammar Summary
-        </p>
-
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="num" id="resScore">0</div>
-            <div class="lbl">Total Points</div>
-          </div>
-          <div class="stat-box">
-            <div class="num" id="resCorrect">0/12</div>
-            <div class="lbl">Correct</div>
-          </div>
-          <div class="stat-box">
-            <div class="num" id="resAccuracy">0%</div>
-            <div class="lbl">Accuracy</div>
-          </div>
-          <div class="stat-box">
-            <div class="num" id="resStreak">0</div>
-            <div class="lbl">Best Streak</div>
-          </div>
-        </div>
-
-        <div id="missedContainer" class="review-list hidden"></div>
-      </div>
-
-      <div class="center-row">
-        <button type="button" class="btn-primary" id="btnPlayAgain">🔄 Play Another Round</button>
-      </div>
-    </div>
+      <div id="reteachListContainer"></div>
+    </section>
   </div>
 
   <script>
-    // Indiana Grade 6 ELA Grammar & Conventions Bank (6.W.6.1 & 6.W.6.2)
-    const QUESTION_BANK = [
-      // 6.W.6.1a — Pronouns (Subjective, Objective, Possessive, Intensive, Antecedent Clarity)
+    // =========================================================================
+    // ANCHOR CHARTS / STUDY GUIDE LESSONS (2023 INDIANA GRADE 6 STANDARDS)
+    // =========================================================================
+    const ANCHOR_LESSONS = [
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Pronoun Case',
+        std: '6.W.6-PRO',
+        code: 'IN 6.W.6 · Pronoun Case',
+        title: 'Subjective vs. Objective Pronouns in Compound Phrases',
+        rule: 'Use subjective pronouns (I, he, she, we, they) when the pronoun performs the action. Use objective pronouns (me, him, her, us, them) when the pronoun receives the action or follows a preposition (to, for, with, between).',
+        trick: 'The "Cover-Up" Test: Cover the other person’s name and "and." Read the sentence with just the pronoun alone ("Judges gave medals to me" vs. "to I").',
+        correctExample: 'Carlos and <strong>she</strong> tested the water samples. ("She tested...")',
+        incorrectExample: 'Carlos and <strong>her</strong> tested the water samples. ("Her tested..." ❌)'
+      },
+      {
+        std: '6.W.6-PRO',
+        code: 'IN 6.W.6 · Intensive Pronouns & Antecedents',
+        title: 'Intensive Pronouns (-self) & Eliminating Vague Pronouns',
+        rule: 'Intensive pronouns (myself, herself, themselves) add emphasis to a noun already named in the sentence. Never substitute "myself" for "I" or "me." Also, every pronoun (it, they, this) must point clearly to one specific noun.',
+        trick: 'Delete Test: Remove the "-self" pronoun. If the sentence still makes complete sense, it is intensive. If a pronoun like "it" could mean two different nouns, replace "it" with the exact noun.',
+        correctExample: 'When Jordan set the glass trophy on the shelf, <strong>the trophy</strong> cracked.',
+        incorrectExample: 'When Jordan set the glass trophy on the shelf, <strong>it</strong> cracked. (Unclear what cracked ❌)'
+      },
+      {
+        std: '6.W.6-SEN',
+        code: 'IN 6.W.6 · Sentence Structures',
+        title: 'Simple, Compound, Complex & Compound-Complex Sentences',
+        rule: 'Simple = 1 independent clause. Compound = 2 independent clauses joined by ", + FANBOYS" or a semicolon. Complex = 1 independent clause + at least 1 dependent clause (starting with although, because, when, if, unless).',
+        trick: 'Put a comma AFTER an introductory dependent clause ("When the bell rang, ..."). Do NOT put a comma between two verbs sharing one subject ("Maya packed her bag and ran").',
+        correctExample: '<strong>Although the breeze felt chilly,</strong> the sixth-graders played until sunset. (Complex)',
+        incorrectExample: 'We studied all week<strong>, everyone</strong> passed the quiz. (Comma splice run-on ❌)'
+      },
+      {
+        std: '6.W.7-NON',
+        code: 'IN 6.W.7 · Nonrestrictive & Parenthetical Elements',
+        title: 'Using Commas, Parentheses, and Em-Dashes Properly',
+        rule: 'Set off nonessential ("nonrestrictive") clauses, appositives, and parenthetical details using matching pairs of commas, parentheses, or em-dashes. Essential ("restrictive") clauses that narrow down who or what you mean never take commas.',
+        trick: 'Lift-Out Test: If lifting out the phrase leaves the main sentence true and complete, wrap the extra phrase in matching punctuation on BOTH sides.',
+        correctExample: 'Lake Michigan<strong>, which borders northern Indiana,</strong> draws thousands of swimmers.',
+        incorrectExample: 'Students<strong>, who forget permission slips,</strong> must stay at school. (Changes meaning ❌)'
+      },
+      {
+        std: '6.W.7-CON',
+        code: 'IN 6.W.7 · Semicolons, Colons & Usage',
+        title: 'Semicolons, Colons After Complete Clauses & High-Frequency Usage',
+        rule: 'Use a semicolon (;) to link two closely related complete sentences without "and." Use a colon (:) only after a complete standalone sentence to introduce a list or explanation.',
+        trick: 'Colon Check: Cover everything from the colon to the end. If the words before the colon cannot stand alone as a full sentence, remove the colon.',
+        correctExample: 'Pack three essential items for tomorrow’s hike<strong>:</strong> sneakers, water, and sunscreen.',
+        incorrectExample: 'For tomorrow’s hike, please pack<strong>:</strong> sneakers, water, and sunscreen. (Incomplete before colon ❌)'
+      }
+    ];
+
+    // =========================================================================
+    // 50-QUESTION INDIANA GRADE 6 ELA BANK (6.W.6 & 6.W.7)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // 6.W.6-PRO (14 items)
+      {
+        id: 'pro-01',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Objective Pronouns',
         directive: 'Select the pronoun that correctly completes the sentence.',
         sentence: 'After the robotics competition, the judges awarded first-place medals to Maya and ____.',
         options: ['me', 'I', 'myself', 'we'],
         answer: 0,
-        hint: 'Remove "Maya and" to test the pronoun alone: "awarded medals to me" vs. "awarded medals to I."',
-        explanation: '"Me" is the objective case pronoun needed as the object of the preposition "to."'
+        hint: 'Cover "Maya and" and read the sentence aloud: "awarded medals to me" vs. "awarded medals to I."',
+        explanation: '"Me" is the objective pronoun needed because it is the object of the preposition "to."'
       },
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Subjective Pronouns',
+        id: 'pro-02',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Subjective Pronouns',
         directive: 'Choose the correct pronoun to complete the compound subject.',
         sentence: 'During sixth-grade science lab, Carlos and ____ tested the water samples from Trail Creek.',
         options: ['she', 'her', 'herself', 'them'],
         answer: 0,
-        hint: 'Test the pronoun without "Carlos and": "She tested the water samples."',
+        hint: 'Cover "Carlos and" to test the pronoun alone: "She tested the water samples."',
         explanation: '"She" is in the subjective case because it acts as part of the compound subject of the verb "tested."'
       },
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Intensive Pronouns',
-        directive: 'Identify the sentence that uses an intensive pronoun correctly.',
-        sentence: 'Which sentence correctly uses an intensive pronoun for emphasis?',
-        options: [
-          'The principal herself announced the tournament winners over the intercom.',
-          'Please hand the permission slips to Coach Rivera or myself.',
-          'Liam and myself built the cardboard bridge for engineering class.',
-          'The students congratulated theirselves after finishing the ILEARN test.'
-        ],
+        id: 'pro-03',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Subjective Case After "Than"',
+        directive: 'Select the pronoun that accurately completes the comparison.',
+        sentence: 'My older sister can solve Rubik’s cubes much faster than ____.',
+        options: ['I', 'me', 'myself', 'mine'],
         answer: 0,
-        hint: 'An intensive pronoun emphasizes a noun right before it and can be removed without breaking the sentence.',
-        explanation: '"Herself" emphasizes "The principal." "Theirselves" is nonstandard, and "myself" cannot replace "me" or "I."'
+        hint: 'Finish the implied verb at the end of the comparison: "...faster than I [can]."',
+        explanation: '"I" is correct because the full comparative clause is "than I can solve them," making "I" the subject.'
       },
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Vague Pronoun Antecedents',
-        directive: 'Fix the vague pronoun reference in the sentence below.',
+        id: 'pro-04',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Objective Case in Compound Objects',
+        directive: 'Choose the pronoun pair that correctly completes the sentence.',
+        sentence: 'The bus driver reminded ____ and ____ to keep our backpacks out of the aisle.',
+        options: ['him / me', 'he / I', 'him / I', 'he / me'],
+        answer: 0,
+        hint: 'Test each pronoun separately right after the verb: "reminded him" and "reminded me."',
+        explanation: 'Both pronouns receive the action of "reminded," so both require the objective case ("him" and "me").'
+      },
+      {
+        id: 'pro-05',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Intensive Pronouns',
+        directive: 'Identify the sentence that uses an intensive pronoun properly.',
+        sentence: 'Which sentence correctly uses an intensive pronoun for emphasis?',
+        options: [
+          'The principal herself announced the tournament champions over the intercom.',
+          'Please hand the signed field-trip forms to Coach Rivera or myself.',
+          'Liam and myself built the balsa-wood bridge for engineering class.',
+          'The finalists congratulated theirselves after finishing the spelling bee.'
+        ],
+        answer: 0,
+        hint: 'An intensive pronoun emphasizes a noun already named in the sentence and can be removed without breaking grammar.',
+        explanation: '"Herself" emphasizes "The principal." "Theirselves" is nonstandard, and "myself" cannot replace "I" or "me."'
+      },
+      {
+        id: 'pro-06',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Reflexive vs. Intensive Pronouns',
+        directive: 'Choose the sentence where the "-self" pronoun is used purely for emphasis (intensive).',
+        sentence: 'Which sentence uses an intensive pronoun rather than a reflexive pronoun?',
+        options: [
+          'I baked the entire batch of chocolate chip cookies myself.',
+          'Be careful not to burn yourself on the hot baking sheet.',
+          'The cat saw itself in the hallway mirror and puffed its tail.',
+          'We paced ourselves during the first mile of the track meet.'
+        ],
+        answer: 0,
+        hint: 'Delete the "-self" word: if the sentence still makes complete sense with the same meaning, it is intensive.',
+        explanation: 'In "I baked the entire batch... myself," removing "myself" leaves a complete sentence with the same meaning.'
+      },
+      {
+        id: 'pro-07',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Vague Pronoun Antecedents',
+        directive: 'Revise the sentence to eliminate the vague pronoun reference.',
         sentence: 'When Jordan set the glass trophy onto the wooden shelf, <u>it</u> cracked down the middle.',
         options: [
           'When Jordan set the glass trophy onto the wooden shelf, the trophy cracked down the middle.',
           'When Jordan set the glass trophy onto the wooden shelf, they cracked down the middle.',
           'When Jordan set the glass trophy onto the wooden shelf, he cracked down the middle.',
-          'When Jordan set the glass trophy onto the wooden shelf, them cracked down the middle.'
+          'When Jordan set the glass trophy onto the wooden shelf, which cracked down the middle.'
         ],
         answer: 0,
-        hint: 'In the original sentence, "it" could refer to either the trophy or the shelf.',
-        explanation: 'Replacing the vague pronoun "it" with "the trophy" removes ambiguity about what cracked.'
+        hint: 'In the original sentence, a reader cannot tell whether "it" refers to the trophy or the shelf.',
+        explanation: 'Replacing the ambiguous pronoun "it" with "the trophy" removes all confusion.'
       },
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Pronoun-Antecedent Agreement',
-        directive: 'Choose the pronoun that agrees in number and person with its antecedent.',
-        sentence: 'Every musician in the concert band must bring ____ own sheet music folder tomorrow.',
-        options: ['his or her', 'their', 'our', 'you'],
+        id: 'pro-08',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Vague Pronoun Antecedents',
+        directive: 'Choose the clearest revision that fixes the unclear pronoun "they."',
+        sentence: 'At the county museum, <u>they</u> display fossils found along the Wabash River.',
+        options: [
+          'At the county museum, curators display fossils found along the Wabash River.',
+          'At the county museum, them display fossils found along the Wabash River.',
+          'At the county museum, it displays fossils found along the Wabash River.',
+          'At the county museum, those display fossils found along the Wabash River.'
+        ],
         answer: 0,
-        hint: '"Every musician" is singular, so the matching possessive pronoun should also be singular.',
-        explanation: 'In formal standard English conventions, the singular antecedent "Every musician" pairs with the singular "his or her."'
+        hint: 'No people were mentioned earlier in the sentence for "they" to refer back to.',
+        explanation: 'Replacing an antecedent-free "they" with a concrete noun ("curators") fixes the vague reference.'
       },
       {
-        standard: '6.W.6.1a',
-        label: 'IN 6.W.6.1a · Possessive Pronouns vs. Contractions',
-        directive: 'Select the correct word to complete the sentence.',
+        id: 'pro-09',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Broad Vague "This" Reference',
+        directive: 'Select the revision that fixes the broad, vague pronoun "this."',
+        sentence: 'Nora forgot her Chromebook charger and left her essay draft at home, and <u>this</u> ruined her morning.',
+        options: [
+          'Nora forgot her Chromebook charger and left her essay draft at home, and those mistakes ruined her morning.',
+          'Nora forgot her Chromebook charger and left her essay draft at home, and it ruined her morning.',
+          'Nora forgot her Chromebook charger and left her essay draft at home, and they ruined her morning.',
+          'Nora forgot her Chromebook charger and left her essay draft at home, and that ruined her morning.'
+        ],
+        answer: 0,
+        hint: 'Instead of letting "this" point vaguely at an entire clause, pair a demonstrative word with a specific noun.',
+        explanation: '"Those mistakes" clearly summarizes both actions instead of leaving a lone pronoun without one noun antecedent.'
+      },
+      {
+        id: 'pro-10',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Pronoun-Antecedent Agreement',
+        directive: 'Choose the pronoun that agrees in number with its singular antecedent.',
+        sentence: 'Every musician in the concert band must bring ____ own sheet-music folder tomorrow.',
+        options: ['his or her', 'their', 'our', 'your'],
+        answer: 0,
+        hint: '"Every musician" refers to one individual at a time, so formal standard grammar uses a singular pronoun.',
+        explanation: 'The indefinite word "Every" makes the antecedent singular ("musician"), matching singular "his or her."'
+      },
+      {
+        id: 'pro-11',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Pronoun-Antecedent Agreement',
+        directive: 'Select the correct pronoun to match the singular antecedent "Neither."',
+        sentence: 'Neither of the girls brought ____ umbrella to the outdoor track meet.',
+        options: ['her', 'their', 'hers', 'she'],
+        answer: 0,
+        hint: '"Neither" means "not one," which is singular.',
+        explanation: 'Because "Neither" is singular and refers to "the girls," the singular possessive pronoun "her" is required.'
+      },
+      {
+        id: 'pro-12',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Possessive Pronouns vs. Contractions',
+        directive: 'Select the word that correctly completes the sentence.',
         sentence: 'The robotic rover lost ____ signal when it rolled behind the concrete wall.',
         options: ['its', "it's", 'its’', 'their'],
         answer: 0,
-        hint: 'Try substituting "it is"—if "it is" does not make sense, use the possessive form without an apostrophe.',
-        explanation: '"Its" (no apostrophe) is the possessive pronoun showing ownership; "it\'s" means "it is."'
+        hint: 'Substitute "it is" in the blank: "lost it is signal" fails, so you need the possessive form.',
+        explanation: 'Possessive pronouns ("its," "yours," "theirs") never take apostrophes; "it\'s" means "it is."'
       },
-
-      // 6.W.6.1b — Verb Shifts (Tense, Number, Person)
       {
-        standard: '6.W.6.1b',
-        label: 'IN 6.W.6.1b · Verb Tense Consistency',
-        directive: 'Correct the inappropriate shift in verb tense.',
-        sentence: 'Yesterday, our class hiked the Indiana Dunes trail and <u>spots</u> a red-tailed hawk.',
-        options: ['spotted', 'will spot', 'spotting', 'spot'],
+        id: 'pro-13',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · "Whose" vs. "Who’s"',
+        directive: 'Choose the correct word to complete the question.',
+        sentence: '____ science fair volcano erupted all over the cafeteria table during lunch?',
+        options: ['Whose', "Who's", 'Whom', 'Who'],
         answer: 0,
-        hint: 'The sentence starts in the past tense ("Yesterday... hiked"), so the second verb must match.',
-        explanation: '"Spotted" keeps both actions in the simple past tense ("hiked... and spotted").'
+        hint: 'If you cannot replace the word with "Who is" or "Who has," use the possessive form.',
+        explanation: '"Whose" asks about ownership ("belonging to whom"), whereas "Who\'s" means "Who is."'
       },
       {
-        standard: '6.W.6.1b',
-        label: 'IN 6.W.6.1b · Shift in Person',
-        directive: 'Eliminate the unnecessary shift in person.',
-        sentence: 'When a student finishes the lab report, <u>you</u> should place it in the blue tray.',
+        id: 'pro-14',
+        standard: '6.W.6-PRO',
+        label: 'IN 6.W.6 · Inappropriate Shift in Person',
+        directive: 'Fix the unnecessary shift in pronoun person.',
+        sentence: 'When a hiker enters the state park trail, <u>you</u> must stay on the marked boardwalk.',
         options: [
-          'he or she should place it in the blue tray.',
-          'we should place it in the blue tray.',
-          'you should have placed it in the blue tray.',
-          'they placed it in the blue tray yesterday.'
+          'he or she must stay on the marked boardwalk.',
+          'you should have stayed on the marked boardwalk.',
+          'we must stay on the marked boardwalk.',
+          'your boots must stay on the marked boardwalk.'
         ],
         answer: 0,
-        hint: '"A student" is third person, while "you" shifts suddenly into second person.',
-        explanation: 'Changing "you" to "he or she" maintains consistent third-person point of view with "a student."'
-      },
-      {
-        standard: '6.W.6.1b',
-        label: 'IN 6.W.6.1b · Subject-Verb Number Agreement',
-        directive: 'Choose the verb form that agrees with the subject.',
-        sentence: 'The box of colored markers and compasses ____ stored on the top shelf.',
-        options: ['is', 'are', 'were', 'have been'],
-        answer: 0,
-        hint: 'Ignore the prepositional phrase "of colored markers and compasses"—what is the single subject?',
-        explanation: 'The simple subject is the singular noun "box," which requires the singular verb "is."'
-      },
-      {
-        standard: '6.W.6.1b',
-        label: 'IN 6.W.6.1b · Verb Tense in Narrative',
-        directive: 'Select the verb phrase that keeps the timeline logical and consistent.',
-        sentence: 'By the time the fourth-quarter buzzer sounded, the Bears ____ the lead by ten points.',
-        options: ['had taken', 'take', 'will take', 'are taking'],
-        answer: 0,
-        hint: 'Taking the lead happened before the past-tense buzzer "sounded."',
-        explanation: 'Past perfect "had taken" accurately shows an action completed prior to another past action ("sounded").'
+        hint: '"A hiker" is third person, while "you" shifts abruptly into second person.',
+        explanation: 'Using "he or she" keeps the entire sentence consistently in the third person.'
       },
 
-      // 6.W.6.2a — Punctuation for Nonrestrictive / Parenthetical Elements (Commas, Parentheses, Dashes)
+      // 6.W.6-SEN (13 items)
       {
-        standard: '6.W.6.2a',
-        label: 'IN 6.W.6.2a · Nonrestrictive Clauses',
-        directive: 'Choose the sentence that punctuates the nonrestrictive element correctly.',
-        sentence: 'Which sentence correctly sets off the extra information about Lake Michigan?',
+        id: 'sen-01',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Identifying Sentence Types',
+        directive: 'Classify the structure of the sentence below.',
+        sentence: 'Although the lake breeze felt chilly, the sixth-graders played ultimate frisbee until sunset.',
+        options: [
+          'Complex sentence',
+          'Simple sentence',
+          'Compound sentence',
+          'Compound-complex sentence'
+        ],
+        answer: 0,
+        hint: '"Although the lake breeze felt chilly" is dependent; "the sixth-graders played..." is independent.',
+        explanation: 'One dependent clause ("Although...") + one independent clause = a complex sentence.'
+      },
+      {
+        id: 'sen-02',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Identifying Sentence Types',
+        directive: 'Classify the structure of the sentence below.',
+        sentence: 'The mascot sprinted across midfield, and the student section erupted into a loud chant.',
+        options: [
+          'Compound sentence',
+          'Simple sentence',
+          'Complex sentence',
+          'Sentence fragment'
+        ],
+        answer: 0,
+        hint: 'Look at both sides of ", and"—can each side stand alone as a complete sentence?',
+        explanation: 'Two independent clauses joined by a comma and "and" form a compound sentence.'
+      },
+      {
+        id: 'sen-03',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Simple Sentences with Compound Predicates',
+        directive: 'Classify the structure of the sentence below.',
+        sentence: 'Our lab group measured the boiling water and recorded the temperature every thirty seconds.',
+        options: [
+          'Simple sentence',
+          'Compound sentence',
+          'Complex sentence',
+          'Run-on sentence'
+        ],
+        answer: 0,
+        hint: 'Notice there is only ONE subject ("Our lab group") doing two actions—no second subject follows "and."',
+        explanation: 'One subject with a compound predicate ("measured... and recorded") is still a single independent clause (simple sentence).'
+      },
+      {
+        id: 'sen-04',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Compound-Complex Sentences',
+        directive: 'Classify the structure of the sentence below.',
+        sentence: 'When the final bell rang, Maya packed her binder, and she hurried to catch the early bus.',
+        options: [
+          'Compound-complex sentence',
+          'Simple sentence',
+          'Compound sentence',
+          'Complex sentence'
+        ],
+        answer: 0,
+        hint: 'Count the clauses: 1 dependent ("When the final bell rang") + 2 independent ("Maya packed..." and "she hurried...").',
+        explanation: 'Two independent clauses plus one dependent clause make a compound-complex sentence.'
+      },
+      {
+        id: 'sen-05',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Repairing Run-On Sentences',
+        directive: 'Choose the best way to fix the run-on sentence below.',
+        sentence: 'The thunder rumbled closer to the stadium <u>the referees paused</u> the soccer match immediately.',
+        options: [
+          'The thunder rumbled closer to the stadium, so the referees paused the soccer match immediately.',
+          'The thunder rumbled closer to the stadium, the referees paused the soccer match immediately.',
+          'The thunder rumbled closer to the stadium and the referees paused the soccer match immediately.',
+          'The thunder rumbled closer to the stadium because, the referees paused the soccer match immediately.'
+        ],
+        answer: 0,
+        hint: 'Joining two complete sentences requires a comma + FANBOYS conjunction (or a semicolon/period)—never a comma alone.',
+        explanation: 'Adding ", so" properly connects two independent clauses and prevents a comma splice.'
+      },
+      {
+        id: 'sen-06',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Fixing Comma Splices',
+        directive: 'Identify which revision correctly repairs the comma splice.',
+        sentence: 'Original comma splice: "We studied the vocabulary flashcards all week, everyone passed Friday’s quiz."',
+        options: [
+          'Because we studied the vocabulary flashcards all week, everyone passed Friday’s quiz.',
+          'We studied the vocabulary flashcards all week, everyone had passed Friday’s quiz.',
+          'Studying the vocabulary flashcards all week, everyone passed Friday’s quiz.',
+          'We studied the vocabulary flashcards all week; and everyone passed Friday’s quiz.'
+        ],
+        answer: 0,
+        hint: 'Turning the first clause into a dependent clause with "Because" links cause and effect cleanly.',
+        explanation: 'Subordinating the first clause with "Because" turns a comma splice into a grammatically sound complex sentence.'
+      },
+      {
+        id: 'sen-07',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Repairing Sentence Fragments',
+        directive: 'Which choice turns this dependent-clause fragment into a complete sentence?',
+        sentence: 'Fragment: "Unless the rain stops before noon."',
+        options: [
+          'Unless the rain stops before noon, the field-day relay races will move indoors.',
+          'Unless the rain stops before noon in the gymnasium.',
+          'Unless the rain stopping before noon today.',
+          'Unless the rain stops before noon; and cancels recess.'
+        ],
+        answer: 0,
+        hint: 'A clause starting with "Unless" cannot stand alone—it needs an independent clause to finish the thought.',
+        explanation: 'Attaching the independent clause "the field-day relay races will move indoors" completes the complex sentence.'
+      },
+      {
+        id: 'sen-08',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Identifying Fragments',
+        directive: 'Which of the following is an incomplete sentence fragment?',
+        options: [
+          'Running down the hallway with an armful of library books.',
+          'Run down the hallway carefully!',
+          'She ran down the hallway with an armful of library books.',
+          'While she ran down the hallway, a bookmark slipped out.'
+        ],
+        answer: 0,
+        hint: 'Look for the option that has an "-ing" verb with no helping verb and no subject.',
+        explanation: '"Running down the hallway with an armful of library books" is a participial phrase lacking a subject and main verb.'
+      },
+      {
+        id: 'sen-09',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Complex Sentence Punctuation',
+        directive: 'Select the sentence that punctuates its dependent clause accurately.',
+        sentence: 'Which complex sentence is punctuated correctly?',
+        options: [
+          'Before you submit your final draft, check every sentence for missing end punctuation.',
+          'Before you submit your final draft check every sentence for missing end punctuation.',
+          'Before, you submit your final draft, check every sentence for missing end punctuation.',
+          'Check every sentence for missing end punctuation, before you submit your final draft.'
+        ],
+        answer: 0,
+        hint: 'Introductory dependent clauses take a comma at the end; dependent clauses at the end of a sentence usually do not.',
+        explanation: 'When a dependent clause ("Before you submit your final draft") opens a sentence, place a comma right after it.'
+      },
+      {
+        id: 'sen-10',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Combining Sentences Effectively',
+        directive: 'Combine these two choppy sentences into one clear complex sentence.',
+        sentence: 'Sentence 1: The lighthouse beam flashes every ten seconds. Sentence 2: Boats can spot the harbor entrance in thick fog.',
+        options: [
+          'Because the lighthouse beam flashes every ten seconds, boats can spot the harbor entrance in thick fog.',
+          'The lighthouse beam flashes every ten seconds, boats can spot the harbor entrance in thick fog.',
+          'Flashing every ten seconds, the harbor entrance can be spotted by boats in thick fog.',
+          'The lighthouse beam flashes every ten seconds; because boats can spot the harbor entrance in thick fog.'
+        ],
+        answer: 0,
+        hint: 'Use a subordinating conjunction like "Because" to show why boats can spot the harbor.',
+        explanation: '"Because..." establishes the cause-and-effect relationship without creating a comma splice or dangling modifier.'
+      },
+      {
+        id: 'sen-11',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Coordinating Conjunctions (FANBOYS)',
+        directive: 'Choose the conjunction that best fits the meaning of the compound sentence.',
+        sentence: 'Devon practiced his free throws for an hour every evening, ____ his shooting percentage jumped by twenty percent.',
+        options: ['so', 'yet', 'nor', 'or'],
+        answer: 0,
+        hint: 'The second clause is the direct result of the first clause.',
+        explanation: '"So" shows result/consequence, logically connecting daily practice with higher shooting accuracy.'
+      },
+      {
+        id: 'sen-12',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Subordinating Conjunctions',
+        directive: 'Select the subordinating conjunction that best expresses contrast.',
+        sentence: '____ the chess club had only four returning players, the team still won second place at regionals.',
+        options: ['Even though', 'Because', 'Since', 'Whenever'],
+        answer: 0,
+        hint: 'Winning second place with a tiny roster is a surprising contrast.',
+        explanation: '"Even though" signals contrast between having few returning players and placing second.'
+      },
+      {
+        id: 'sen-13',
+        standard: '6.W.6-SEN',
+        label: 'IN 6.W.6 · Avoiding Misplaced Modifiers',
+        directive: 'Choose the sentence that places the descriptive phrase next to the person it describes.',
+        sentence: 'Which sentence clearly states who was wearing the neon safety vest?',
+        options: [
+          'Wearing a bright neon safety vest, the crossing guard waved the students across the street.',
+          'Wearing a bright neon safety vest, the students were waved across the street by the crossing guard.',
+          'The students were waved across the street wearing a bright neon safety vest by the crossing guard.',
+          'Waving the students across the street, a bright neon safety vest was worn by the crossing guard.'
+        ],
+        answer: 0,
+        hint: 'The person right after the introductory comma must be the person wearing the vest.',
+        explanation: 'Placing "the crossing guard" immediately after the introductory phrase prevents a dangling modifier.'
+      },
+
+      // 6.W.7-NON (12 items)
+      {
+        id: 'non-01',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Nonrestrictive "Which" Clauses',
+        directive: 'Choose the sentence that punctuates the nonrestrictive clause correctly.',
+        sentence: 'Which sentence correctly sets off the extra detail about Lake Michigan?',
         options: [
           'Lake Michigan, which borders northern Indiana, draws thousands of swimmers each summer.',
           'Lake Michigan which borders northern Indiana, draws thousands of swimmers each summer.',
@@ -830,13 +1181,30 @@
           'Lake Michigan which borders, northern Indiana, draws thousands of swimmers each summer.'
         ],
         answer: 0,
-        hint: 'Because "Lake Michigan" is already a specific proper noun, the "which" clause needs commas on BOTH sides.',
-        explanation: 'Nonrestrictive clauses beginning with "which" require opening and closing commas.'
+        hint: 'Because "Lake Michigan" is already a unique proper noun, the "which" clause is extra info and needs commas on both sides.',
+        explanation: 'Nonrestrictive clauses starting with "which" require both an opening and a closing comma.'
       },
       {
-        standard: '6.W.6.2a',
-        label: 'IN 6.W.6.2a · Dashes for Emphasis',
-        directive: 'Select the option that uses dashes properly to set off an abrupt interruption.',
+        id: 'non-02',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Restrictive vs. Nonrestrictive Clauses',
+        directive: 'Identify the sentence that should NOT have commas around the clause.',
+        sentence: 'Which sentence contains essential information that restricts which group we mean?',
+        options: [
+          'Students who forget their signed permission slips must remain at school during the trip.',
+          'Mrs. Ramirez, who teaches sixth-grade math, sponsors the robotics club.',
+          'The Great Pyramid of Giza, which was built over 4,500 years ago, still stands in Egypt.',
+          'Our school mascot, which is a golden eagle, appears on every gym banner.'
+        ],
+        answer: 0,
+        hint: 'If you delete "who forget their signed permission slips," the sentence falsely claims ALL students must stay at school.',
+        explanation: 'Essential ("restrictive") clauses narrow down a general noun ("Students") and are never set off with commas.'
+      },
+      {
+        id: 'non-03',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Em-Dashes for Interruption & Emphasis',
+        directive: 'Select the option that uses dashes properly to set off an abrupt list.',
         sentence: 'Which sentence uses dashes accurately?',
         options: [
           'Three sixth-graders—Elena, Marcus, and Theo—qualified for the state spelling finals.',
@@ -845,12 +1213,13 @@
           'Three sixth-graders, Elena—Marcus, and Theo—qualified for the state spelling finals.'
         ],
         answer: 0,
-        hint: 'Paired dashes work like parentheses: if you lift out everything between the dashes, the remaining sentence must still read smoothly.',
-        explanation: 'The pair of em-dashes cleanly encloses the appositive list "Elena, Marcus, and Theo."'
+        hint: 'Paired dashes must match: if you lift out everything between the two dashes, the remaining sentence must still read smoothly.',
+        explanation: 'Matching em-dashes before "Elena" and after "Theo" cleanly enclose the interrupting appositive list.'
       },
       {
-        standard: '6.W.6.2a',
-        label: 'IN 6.W.6.2a · Parenthetical Elements',
+        id: 'non-04',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Parentheses for Side Details',
         directive: 'Identify the sentence that uses parentheses correctly.',
         sentence: 'Which sentence properly punctuates the parenthetical detail?',
         options: [
@@ -860,14 +1229,15 @@
           'The Washington Park Zoo (located right near the lighthouse opens) at ten o’clock.'
         ],
         answer: 0,
-        hint: 'Do not place a comma right before an opening parenthesis or inside a mid-sentence closing parenthesis.',
-        explanation: 'Parentheses enclose nonessential background details without extra commas around them.'
+        hint: 'Never place a comma before an opening parenthesis or inside a mid-sentence closing parenthesis.',
+        explanation: 'Parentheses enclose nonessential background details without extra commas touching the brackets.'
       },
       {
-        standard: '6.W.6.2a',
-        label: 'IN 6.W.6.2a · Appositive Phrases',
+        id: 'non-05',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Nonrestrictive Appositives',
         directive: 'Choose the best punctuation for the appositive phrase.',
-        sentence: 'Mr. Schwager ____ our sixth-grade ELA teacher ____ launched the Friday grammar showdown.',
+        sentence: 'Mr. Schwager ____ our sixth-grade ELA teacher ____ launched the Friday grammar tournament.',
         options: [
           ', our sixth-grade ELA teacher,',
           ' our sixth-grade ELA teacher,',
@@ -875,41 +1245,236 @@
           '; our sixth-grade ELA teacher;'
         ],
         answer: 0,
-        hint: 'An appositive renaming a specific person needs matching punctuation before and after.',
+        hint: 'An appositive renaming a specific named person needs matching commas on both ends.',
         explanation: 'Commas before and after "our sixth-grade ELA teacher" properly set off the nonrestrictive appositive.'
       },
-
-      // 6.W.6.2b — Sentence Structure, Commas in Clauses, and Grade 6 Spelling
       {
-        standard: '6.W.6.2b',
-        label: 'IN 6.W.6.2b · Complex Sentence Punctuation',
-        directive: 'Select the correctly punctuated complex sentence.',
-        sentence: 'Which sentence correctly punctuates the introductory dependent clause?',
+        id: 'non-06',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Single Dash at the End of a Sentence',
+        directive: 'Select the sentence that uses a single dash effectively to introduce a dramatic reveal.',
+        sentence: 'Which sentence correctly uses a single dash?',
         options: [
-          'Although the thunderstorm knocked out the gym lights, the band kept playing.',
-          'Although the thunderstorm knocked out the gym lights the band kept playing.',
-          'Although, the thunderstorm knocked out the gym lights, the band kept playing.',
-          'Although the thunderstorm, knocked out the gym lights the band kept playing.'
+          'Only one obstacle stood between our team and the championship trophy—the undefeated defending champs.',
+          'Only one obstacle—stood between our team and the championship trophy the undefeated defending champs.',
+          'Only one obstacle stood between our team—and the championship trophy—the undefeated defending champs.',
+          'Only one obstacle stood between our team and—the championship trophy the undefeated defending champs.'
         ],
         answer: 0,
-        hint: 'When a sentence begins with a subordinating conjunction like "Although," place a comma at the end of the dependent clause.',
-        explanation: 'An introductory dependent clause ("Although... lights") must be followed by a comma before the independent clause.'
+        hint: 'A single dash near the end of a sentence sets off a dramatic explanation or twist right after a complete thought.',
+        explanation: 'The single dash after "trophy" spotlights the dramatic reveal ("the undefeated defending champs").'
       },
       {
-        standard: '6.W.6.2b',
-        label: 'IN 6.W.6.2b · Compound Sentences (FANBOYS)',
-        directive: 'Choose the correct punctuation to join two independent clauses.',
-        sentence: 'We finished drafting our persuasive essays early ____ we had time to peer-edit.',
-        options: [', so', ' so', '; so,', ','],
+        id: 'non-07',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Commas with Direct Address',
+        directive: 'Choose the correctly punctuated sentence when speaking directly to someone.',
+        sentence: 'Which sentence correctly sets off the name of the person being spoken to?',
+        options: [
+          'Remember, Jordan, to save your document before closing your Chromebook.',
+          'Remember Jordan, to save your document before closing your Chromebook.',
+          'Remember, Jordan to save your document before closing your Chromebook.',
+          'Remember Jordan to save, your document, before closing your Chromebook.'
+        ],
         answer: 0,
-        hint: 'Two complete thoughts joined by a coordinating conjunction (for, and, nor, but, or, yet, so) need a comma before the conjunction.',
-        explanation: 'A comma followed by the coordinating conjunction "so" properly connects two independent clauses without creating a comma splice.'
+        hint: 'A name in direct address ("Jordan") is parenthetical and requires commas both before and after mid-sentence.',
+        explanation: 'Surrounding "Jordan" with commas shows the speaker is addressing Jordan directly.'
       },
       {
-        standard: '6.W.6.2b',
-        label: 'IN 6.W.6.2b · Grade 6 Spelling Conventions',
+        id: 'non-08',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Parenthetical Interrupters',
+        directive: 'Select the sentence that correctly punctuates the transitional interrupter.',
+        sentence: 'Which sentence correctly sets off the interrupting phrase "on the other hand"?',
+        options: [
+          'Indoor track practice, on the other hand, starts right after seventh period.',
+          'Indoor track practice on the other hand, starts right after seventh period.',
+          'Indoor track practice, on the other hand starts right after seventh period.',
+          'Indoor track practice; on the other hand, starts right after seventh period.'
+        ],
+        answer: 0,
+        hint: 'When a transitional phrase interrupts the middle of a single clause, put commas on both sides.',
+        explanation: 'Both commas are required around the parenthetical interrupter "on the other hand."'
+      },
+      {
+        id: 'non-09',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Dates and Geographic Locations',
+        directive: 'Choose the sentence that punctuates the city, state, and date properly.',
+        sentence: 'Which sentence follows standard comma rules for dates and places?',
+        options: [
+          'On November 7, 2026, our family drove to West Lafayette, Indiana, for the afternoon kickoff.',
+          'On November 7, 2026 our family drove to West Lafayette, Indiana for the afternoon kickoff.',
+          'On November, 7 2026, our family drove to West Lafayette Indiana, for the afternoon kickoff.',
+          'On November 7 2026, our family drove to West Lafayette, Indiana, for the afternoon kickoff.'
+        ],
+        answer: 0,
+        hint: 'Both the year ("2026") and the state ("Indiana") require a comma after them when the sentence continues.',
+        explanation: 'Commas go after the day and year ("November 7, 2026,") and after the city and state ("West Lafayette, Indiana,").'
+      },
+      {
+        id: 'non-10',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Coordinate Adjectives',
+        directive: 'Identify where a comma is needed between equal adjectives.',
+        sentence: 'Which sentence correctly punctuates two equal adjectives describing the wind?',
+        options: [
+          'A fierce, icy wind swept off the harbor and rattled the stadium bleachers.',
+          'A fierce icy, wind swept off the harbor and rattled the stadium bleachers.',
+          'A, fierce icy wind swept off the harbor and rattled the stadium bleachers.',
+          'A fierce, icy, wind swept off the harbor and rattled the stadium bleachers.'
+        ],
+        answer: 0,
+        hint: 'Test the "and" rule: if "fierce and icy wind" sounds natural, put a comma between the two adjectives—never after the second one.',
+        explanation: '"Fierce" and "icy" independently modify "wind" (coordinate adjectives), so a single comma separates them.'
+      },
+      {
+        id: 'non-11',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Nonrestrictive Participial Phrases',
+        directive: 'Choose the correctly punctuated sentence.',
+        sentence: 'Which sentence properly sets off the nonessential descriptive phrase?',
+        options: [
+          'Coach Davis, grinning from ear to ear, handed the game ball to our goalkeeper.',
+          'Coach Davis grinning from ear to ear, handed the game ball to our goalkeeper.',
+          'Coach Davis, grinning from ear to ear handed the game ball to our goalkeeper.',
+          'Coach Davis grinning, from ear to ear, handed the game ball to our goalkeeper.'
+        ],
+        answer: 0,
+        hint: '"Coach Davis" is already identified by name, so "grinning from ear to ear" is bonus description.',
+        explanation: 'Nonrestrictive participial phrases following a specific proper noun require commas before and after.'
+      },
+      {
+        id: 'non-12',
+        standard: '6.W.7-NON',
+        label: 'IN 6.W.7 · Matching Punctuation Pairs',
+        directive: 'Spot and fix the mismatched punctuation pair in the sentence below.',
+        sentence: 'Original error: "The mystery novel—which had a surprise twist on the final page, kept everyone guessing."',
+        options: [
+          'The mystery novel—which had a surprise twist on the final page—kept everyone guessing.',
+          'The mystery novel—which had a surprise twist on the final page; kept everyone guessing.',
+          'The mystery novel, which had a surprise twist on the final page—kept everyone guessing.',
+          'The mystery novel (which had a surprise twist on the final page—kept everyone guessing.'
+        ],
+        answer: 0,
+        hint: 'Never mix a dash on one end of an interrupter with a comma on the other end.',
+        explanation: 'A nonrestrictive element opened with an em-dash must also be closed with an em-dash.'
+      },
+
+      // 6.W.7-CON (11 items)
+      {
+        id: 'con-01',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Semicolons Between Independent Clauses',
+        directive: 'Choose the sentence that uses a semicolon accurately.',
+        sentence: 'Which sentence correctly joins two closely related complete thoughts with a semicolon?',
+        options: [
+          'The robotics club tested its prototype all afternoon; the gears finally ran without jamming.',
+          'The robotics club tested its prototype all afternoon; and the gears finally ran without jamming.',
+          'Because the robotics club tested its prototype all afternoon; the gears finally ran without jamming.',
+          'The robotics club tested; its prototype all afternoon, the gears finally ran without jamming.'
+        ],
+        answer: 0,
+        hint: 'Both sides of a semicolon must stand alone as complete sentences, and do NOT use "and" after a semicolon.',
+        explanation: 'A semicolon cleanly links two closely related independent clauses without a coordinating conjunction.'
+      },
+      {
+        id: 'con-02',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Semicolons with Conjunctive Adverbs',
+        directive: 'Select the correct punctuation around the transitional word "however."',
+        sentence: 'Our bus left twenty minutes late ____ we still arrived at the museum before the tour began.',
+        options: ['; however,', ', however,', '; however', ', however;'],
+        answer: 0,
+        hint: 'When "however" joins two independent clauses, put a semicolon BEFORE it and a comma AFTER it.',
+        explanation: '"; however," properly prevents a comma splice when connecting two independent clauses.'
+      },
+      {
+        id: 'con-03',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Colons to Introduce a List',
+        directive: 'Choose the sentence that uses a colon correctly.',
+        sentence: 'Which sentence uses a colon properly after a complete independent clause?',
+        options: [
+          'Pack three essential items for tomorrow’s hike: sturdy sneakers, a water bottle, and sunscreen.',
+          'For tomorrow’s hike, please pack: sturdy sneakers, a water bottle, and sunscreen.',
+          'The three essential items you need are: sturdy sneakers, a water bottle, and sunscreen.',
+          'Pack three essential items: for tomorrow’s hike, sturdy sneakers, a water bottle, and sunscreen.'
+        ],
+        answer: 0,
+        hint: 'The words BEFORE a colon must form a complete standalone sentence—never place a colon right after a verb like "pack" or "are."',
+        explanation: '"Pack three essential items for tomorrow’s hike" is a complete sentence, making the colon before the list grammatically valid.'
+      },
+      {
+        id: 'con-04',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Colons for Explanation',
+        directive: 'Identify the sentence that uses a colon to introduce an explanation.',
+        sentence: 'Which sentence correctly uses a colon?',
+        options: [
+          'Coach Miller had one golden rule for every practice: hustle on every single play.',
+          'Coach Miller’s golden rule was: hustle on every single play.',
+          'Coach Miller told us: to hustle on every single play.',
+          'Coach Miller had: one golden rule for every practice, hustle on every single play.'
+        ],
+        answer: 0,
+        hint: 'Check that the words before the colon form a complete thought on their own.',
+        explanation: '"Coach Miller had one golden rule for every practice" is a complete clause that the colon explains.'
+      },
+      {
+        id: 'con-05',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Homophones in Clear Context',
+        directive: 'Select the option that fits all three blanks accurately.',
+        sentence: '____ going to check whether ____ science fair display board fits over ____ on the front table.',
+        options: [
+          "They're / their / there",
+          "Their / they're / there",
+          "There / their / they're",
+          "They're / there / their"
+        ],
+        answer: 0,
+        hint: 'Blank 1 = "They are," Blank 2 = ownership ("their display board"), Blank 3 = place ("over there").',
+        explanation: '"They\'re" (they are), "their" (possessive), and "there" (location) fit each slot naturally.'
+      },
+      {
+        id: 'con-06',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · "Affect" vs. "Effect"',
+        directive: 'Choose the correct pair of words to complete the sentence.',
+        sentence: 'How will the sudden drop in temperature ____ the ____ of our saltwater pool experiment?',
+        options: [
+          'affect / effect',
+          'effect / affect',
+          'affect / affect',
+          'effect / effect'
+        ],
+        answer: 0,
+        hint: 'Remember RAVEN: Remember Affect = Verb, Effect = Noun.',
+        explanation: '"Affect" is the action verb ("will affect"), and "effect" is the noun ("the effect").'
+      },
+      {
+        id: 'con-07',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Apostrophes in Plural Possessives',
+        directive: 'Choose the correct possessive form to complete the sentence.',
+        sentence: 'All of the ____ lockers were decorated with blue and gold spirit ribbons before the pep rally.',
+        options: [
+          "players'",
+          "player's",
+          "players's",
+          'players'
+        ],
+        answer: 0,
+        hint: '"All of the..." tells you there are multiple players, and the lockers belong to all of them.',
+        explanation: 'For a plural noun ending in "s" ("players"), add only an apostrophe after the "s" ("players\'").'
+      },
+      {
+        id: 'con-08',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Grade 6 Spelling Conventions',
         directive: 'Choose the sentence with zero spelling errors.',
-        sentence: 'Which sentence spells every grade-level word correctly?',
+        sentence: 'Which sentence spells every grade-level word accurately?',
         options: [
           'It is definitely necessary to separate the fragile glass artifacts before packing.',
           'It is definately necessary to seperate the fragile glass artifacts before packing.',
@@ -917,411 +1482,476 @@
           'It is definitely necessary to separate the fragile glass artifects before packking.'
         ],
         answer: 0,
-        hint: 'Remember: "finite" is inside "definitely," and "separate" has "a rat" in the middle (sep-a-rat-e).',
-        explanation: '"Definitely," "necessary," and "separate" are all spelled accurately in the first option.'
+        hint: 'Look for "finite" inside "definitely" and "a rat" inside "separate" (sep-a-rat-e).',
+        explanation: '"Definitely," "necessary," and "separate" are all spelled correctly in the first option.'
       },
       {
-        standard: '6.W.6.2b',
-        label: 'IN 6.W.6.2b · Homophones & Usage',
-        directive: 'Select the option that uses the correct words in context.',
-        sentence: '____ going to check whether ____ science fair display board fits on ____ table.',
+        id: 'con-09',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Quotation Marks & End Punctuation',
+        directive: 'Select the sentence that punctuates dialogue accurately.',
+        sentence: 'Which sentence places commas and quotation marks in the standard American English positions?',
         options: [
-          "They're / their / there",
-          "Their / they're / there",
-          "There / their / they're",
-          "They're / there / their"
+          '"Don’t forget to cite your evidence," Mr. Schwager reminded the class.',
+          '"Don’t forget to cite your evidence", Mr. Schwager reminded the class.',
+          '"Don’t forget to cite your evidence." Mr. Schwager reminded the class.',
+          'Don’t forget to cite your evidence," Mr. Schwager reminded the class."'
         ],
-        answer: 3,
-        hint: 'Slot 1 = "They are," Slot 2 = location ("that table over there"), Slot 3 = ownership ("their table").',
-        explanation: '"They\'re" (they are), "there" (location), and "their" (possessive) fit each slot accurately.'
+        answer: 0,
+        hint: 'In American English, commas and periods always go INSIDE the closing quotation mark.',
+        explanation: 'The comma goes inside the closing quotation mark before the dialogue tag "Mr. Schwager reminded the class."'
+      },
+      {
+        id: 'con-10',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · Proper Nouns & Title Capitalization',
+        directive: 'Choose the sentence that follows standard capitalization rules.',
+        sentence: 'Which sentence capitalizes proper nouns and titles correctly?',
+        options: [
+          'Last autumn, our sixth-grade class read The Phantom Tollbooth in English class.',
+          'Last Autumn, our Sixth-Grade class read The Phantom Tollbooth in english class.',
+          'Last autumn, our sixth-grade class read the Phantom Tollbooth in English Class.',
+          'Last autumn, our sixth-grade class read The phantom tollbooth in English class.'
+        ],
+        answer: 0,
+        hint: 'Capitalize languages/nationalities ("English") and book titles, but NOT seasons ("autumn") or general grade levels ("sixth-grade").',
+        explanation: '"The Phantom Tollbooth" and "English" are proper nouns, while "autumn" and "sixth-grade" stay lowercase.'
+      },
+      {
+        id: 'con-11',
+        standard: '6.W.7-CON',
+        label: 'IN 6.W.7 · "Accept" vs. "Except"',
+        directive: 'Choose the correct words to complete the sentence.',
+        sentence: 'Every player agreed to ____ the referee’s call ____ the team captain, who politely asked for a rule check.',
+        options: [
+          'accept / except',
+          'except / accept',
+          'accept / accept',
+          'except / except'
+        ],
+        answer: 0,
+        hint: '"Accept" means to agree/receive; "except" means excluding.',
+        explanation: 'Players agreed to "accept" (receive) the call, "except" (excluding) the captain.'
       }
     ];
 
-    // Lightweight Web Audio Sound Effects (No external audio files needed)
-    class ArenaAudio {
-      constructor() {
-        this.enabled = true;
-        this.ctx = null;
-      }
-      ensureCtx() {
-        if (!this.enabled) return null;
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const PROGRESS_KEY = 'in_ela6_study_studio_v1';
+    let progress = loadProgress(); // { attempts: { [id]: { firstTryCorrect: bool, misses: number } }, flaggedIds: string[] }
+    let activeTab = 'study';
+    let studyFilter = 'ALL';
+    let practiceFilter = 'ALL';
+    let practiceQueue = [];
+    let practiceIdx = 0;
+    let itemAttemptCount = 0;
+    let itemResolved = false;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            attempts: parsed.attempts || {},
+            flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds : []
+          };
         }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume();
-        }
-        return this.ctx;
+      } catch {
+        // Fallback below
       }
-      tone(freq, duration = 0.14, type = 'triangle', gainVal = 0.14, delay = 0) {
-        const ctx = this.ensureCtx();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-        gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + delay);
-        osc.stop(ctx.currentTime + delay + duration);
+      return { attempts: {}, flaggedIds: [] };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+      } catch {
+        // Ignore storage errors
       }
-      playCorrect(streak) {
-        const boost = Math.min(streak * 35, 220);
-        this.tone(523.25 + boost, 0.12, 'triangle', 0.16, 0);
-        this.tone(659.25 + boost, 0.18, 'triangle', 0.18, 0.09);
-      }
-      playWrong() {
-        this.tone(210, 0.18, 'sawtooth', 0.14, 0);
-        this.tone(155, 0.25, 'sawtooth', 0.14, 0.12);
-      }
-      playFinish() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          this.tone(f, 0.22, 'triangle', 0.16, i * 0.1);
-        });
+      updateBadges();
+    }
+
+    function updateBadges() {
+      document.getElementById('tabReteachCount').textContent = progress.flaggedIds.length;
+      const pillReteach = document.getElementById('pillReteachOnly');
+      if (progress.flaggedIds.length > 0) {
+        pillReteach.classList.remove('hidden');
+        pillReteach.textContent = `🔁 Missed Items Only (${progress.flaggedIds.length})`;
+      } else {
+        pillReteach.classList.add('hidden');
       }
     }
 
-    const sfx = new ArenaAudio();
-    const ROUND_LENGTH = 12;
-    const SECONDS_PER_Q = 20;
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.getElementById('panelStudy').classList.toggle('hidden', tabName !== 'study');
+      document.getElementById('panelPractice').classList.toggle('hidden', tabName !== 'practice');
+      document.getElementById('panelReteach').classList.toggle('hidden', tabName !== 'reteach');
 
-    let selectedFilter = 'ALL';
-    let deck = [];
-    let currentIdx = 0;
-    let score = 0;
-    let streak = 0;
-    let bestStreak = 0;
-    let correctCount = 0;
-    let answeredCount = 0;
-    let hintsLeft = 3;
-    let locked = false;
-    let timerId = null;
-    let timeLeft = SECONDS_PER_Q;
-    let missedLog = [];
-    let playerName = 'Challenger';
+      if (tabName === 'study') renderStudyGuide();
+      if (tabName === 'practice') {
+        if (practiceQueue.length === 0) buildPracticeQueue(practiceFilter);
+        renderPracticeItem();
+      }
+      if (tabName === 'reteach') renderReteachReport();
+    }
 
-    // DOM References
-    const hudScore = document.getElementById('hudScore');
-    const hudStreak = document.getElementById('hudStreak');
-    const hudAccuracy = document.getElementById('hudAccuracy');
-    const btnSound = document.getElementById('btnSound');
-    const screenStart = document.getElementById('screenStart');
-    const screenPlay = document.getElementById('screenPlay');
-    const screenResults = document.getElementById('screenResults');
-
-    btnSound.addEventListener('click', () => {
-      sfx.enabled = !sfx.enabled;
-      btnSound.textContent = sfx.enabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll('.std-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('.std-card').forEach((c) => c.classList.remove('selected'));
-        card.classList.add('selected');
-        selectedFilter = card.dataset.filter;
+    // =========================================================================
+    // TAB 1: RENDER STUDY GUIDE & ANCHOR CHARTS
+    // =========================================================================
+    function renderStudyGuide() {
+      const grid = document.getElementById('anchorGrid');
+      grid.innerHTML = '';
+      const filtered =
+        studyFilter === 'ALL'
+          ? ANCHOR_LESSONS
+          : ANCHOR_LESSONS.filter((l) => l.std === studyFilter);
+
+      filtered.forEach((lesson) => {
+        const card = document.createElement('article');
+        card.className = 'anchor-card';
+        card.innerHTML = `
+          <div class="anchor-top">
+            <span class="std-tag">${lesson.code}</span>
+            <button type="button" class="btn-practice-topic" data-std="${lesson.std}">✍️ Practice This Skill →</button>
+          </div>
+          <h3>${lesson.title}</h3>
+          <p class="rule-summary">${lesson.rule}</p>
+          <div class="memory-trick"><strong>💡 Quick Rule Check:</strong> ${lesson.trick}</div>
+          <div class="compare-grid">
+            <div class="example-box correct">
+              <span class="example-label">✅ Standard Model</span>
+              <div>${lesson.correctExample}</div>
+            </div>
+            <div class="example-box incorrect">
+              <span class="example-label">❌ Common Error to Watch For</span>
+              <div>${lesson.incorrectExample}</div>
+            </div>
+          </div>
+        `;
+        card.querySelector('.btn-practice-topic').addEventListener('click', () => {
+          practiceFilter = lesson.std;
+          syncPracticeFilterPills();
+          buildPracticeQueue(practiceFilter);
+          switchTab('practice');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#studyFilters .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#studyFilters .filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        studyFilter = pill.dataset.std;
+        renderStudyGuide();
       });
     });
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+    // =========================================================================
+    // TAB 2: GUIDED PRACTICE WITH 2-TRY COACHING
+    // =========================================================================
+    function syncPracticeFilterPills() {
+      document.querySelectorAll('#practiceFilters .filter-pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.std === practiceFilter);
+      });
     }
 
-    function buildDeck(filter) {
-      const matching =
-        filter === 'ALL'
-          ? [...QUESTION_BANK]
-          : QUESTION_BANK.filter((q) => q.standard === filter);
-      const pool = shuffle(matching);
-      // Top up with mixed questions if a single-standard filter has fewer than ROUND_LENGTH items
-      if (pool.length < ROUND_LENGTH) {
-        const extras = shuffle(QUESTION_BANK.filter((q) => q.standard !== filter));
-        while (pool.length < ROUND_LENGTH && extras.length > 0) {
-          pool.push(extras.pop());
-        }
+    function buildPracticeQueue(filter) {
+      let items = [];
+      if (filter === 'RETEACH') {
+        const flaggedSet = new Set(progress.flaggedIds);
+        items = QUESTION_BANK.filter((q) => flaggedSet.has(q.id));
+      } else if (filter === 'ALL') {
+        items = [...QUESTION_BANK];
+      } else {
+        items = QUESTION_BANK.filter((q) => q.standard === filter);
       }
-      return pool.slice(0, ROUND_LENGTH).map((q) => {
+
+      practiceQueue = items.map((q) => {
         const correctText = q.options[q.answer];
-        const shuffledOpts = shuffle(q.options);
+        const shuffled = [...q.options].sort(() => Math.random() - 0.5);
         return {
           ...q,
-          options: shuffledOpts,
-          answer: shuffledOpts.indexOf(correctText),
+          options: shuffled,
+          answer: shuffled.indexOf(correctText)
         };
       });
+      practiceIdx = 0;
+      document.getElementById('tabPracticeCount').textContent = practiceQueue.length;
     }
 
-    function updateHud() {
-      hudScore.textContent = score;
-      hudStreak.textContent = streak;
-      const pct = answeredCount === 0 ? 100 : Math.round((correctCount / answeredCount) * 100);
-      hudAccuracy.textContent = `${pct}%`;
+    document.querySelectorAll('#practiceFilters .filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        practiceFilter = pill.dataset.std;
+        syncPracticeFilterPills();
+        buildPracticeQueue(practiceFilter);
+        renderPracticeItem();
+      });
+    });
+
+    function getMatchingAnchorRule(standardCode) {
+      return ANCHOR_LESSONS.find((l) => l.std === standardCode) || ANCHOR_LESSONS[0];
     }
 
-    function stopTimer() {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
+    function renderPracticeItem() {
+      if (practiceQueue.length === 0) {
+        document.getElementById('practiceCounter').textContent = '0 items';
+        document.getElementById('promptDirective').textContent = 'All Flagged Items Cleared!';
+        document.getElementById('promptSentence').textContent =
+          'Nice work—you have no missed items left to review in this filter. Choose another standard above to keep practicing.';
+        document.getElementById('choicesList').innerHTML = '';
+        document.getElementById('coachBox').classList.add('hidden');
+        return;
       }
-    }
 
-    function startTimer() {
-      stopTimer();
-      timeLeft = SECONDS_PER_Q;
-      renderTimer();
-      timerId = setInterval(() => {
-        timeLeft -= 1;
-        renderTimer();
-        if (timeLeft <= 0) {
-          stopTimer();
-          handleTimeout();
-        }
-      }, 1000);
-    }
+      const item = practiceQueue[practiceIdx];
+      itemAttemptCount = 0;
+      itemResolved = false;
 
-    function renderTimer() {
-      const timerText = document.getElementById('qTimerText');
-      const timerFill = document.getElementById('timerFill');
-      timerText.textContent = `${Math.max(0, timeLeft)}s`;
-      const pct = Math.max(0, (timeLeft / SECONDS_PER_Q) * 100);
-      timerFill.style.width = `${pct}%`;
-      if (timeLeft <= 5) {
-        timerFill.classList.add('danger');
-      } else {
-        timerFill.classList.remove('danger');
-      }
-    }
+      document.getElementById('practiceCounter').textContent = `Item ${practiceIdx + 1} of ${practiceQueue.length}`;
+      document.getElementById('practiceSkillTag').textContent = item.label;
 
-    function renderQuestion() {
-      locked = false;
-      const q = deck[currentIdx];
-      document.getElementById('qCounter').textContent = `Question ${currentIdx + 1} of ${deck.length}`;
-      document.getElementById('qStandard').textContent = q.label;
-      document.getElementById('qDirective').textContent = q.directive;
-      document.getElementById('qSentence').innerHTML = q.sentence;
+      const attemptedIds = Object.keys(progress.attempts);
+      const firstTryWins = attemptedIds.filter((id) => progress.attempts[id]?.firstTryCorrect).length;
+      document.getElementById('practiceScoreSummary').textContent =
+        `First-Try Mastery: ${firstTryWins}/${attemptedIds.length}`;
 
-      const hintBox = document.getElementById('hintBox');
-      hintBox.classList.add('hidden');
-      hintBox.textContent = '';
+      const pct = Math.round(((practiceIdx + 1) / practiceQueue.length) * 100);
+      document.getElementById('practiceProgressBar').style.width = `${pct}%`;
 
-      const btnHint = document.getElementById('btnHint');
-      btnHint.disabled = hintsLeft <= 0;
-      btnHint.textContent = `💡 Use Grammar Hint (${hintsLeft} left)`;
+      // Prepare Rule Drawer
+      const lesson = getMatchingAnchorRule(item.standard);
+      document.getElementById('ruleHelperDrawer').classList.add('hidden');
+      document.getElementById('ruleHelperBody').innerHTML = `
+        <div><strong>${lesson.title}:</strong> ${lesson.rule}</div>
+        <div style="margin-top:6px;"><strong>Clue for this question:</strong> ${item.hint}</div>
+      `;
 
-      const feedbackBanner = document.getElementById('feedbackBanner');
-      feedbackBanner.classList.add('hidden');
-      document.getElementById('btnNext').classList.add('hidden');
+      document.getElementById('promptDirective').textContent = item.directive;
+      document.getElementById('promptSentence').innerHTML = item.sentence;
 
-      const optionsGrid = document.getElementById('optionsGrid');
-      optionsGrid.innerHTML = '';
+      const coachBox = document.getElementById('coachBox');
+      coachBox.classList.add('hidden');
+      coachBox.classList.remove('retry', 'mastered', 'reteach');
+      document.getElementById('coachRuleDetail').classList.add('hidden');
+
+      const choicesList = document.getElementById('choicesList');
+      choicesList.innerHTML = '';
       const letters = ['A', 'B', 'C', 'D'];
 
-      q.options.forEach((optText, idx) => {
+      item.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'option-btn';
-        btn.innerHTML = `<span class="option-key">${letters[idx]}</span><span>${optText}</span>`;
-        btn.addEventListener('click', () => handleAnswer(idx));
-        optionsGrid.appendChild(btn);
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="choice-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleGuidedChoice(idx, btn));
+        choicesList.appendChild(btn);
       });
 
-      startTimer();
+      document.getElementById('btnPrevItem').disabled = practiceIdx === 0;
+      document.getElementById('btnNextItem').textContent =
+        practiceIdx + 1 >= practiceQueue.length ? 'View Mastery Summary →' : 'Next Question →';
     }
 
-    function handleAnswer(chosenIdx) {
-      if (locked) return;
-      locked = true;
-      stopTimer();
+    function handleGuidedChoice(chosenIdx, clickedBtn) {
+      if (itemResolved) return;
+      const item = practiceQueue[practiceIdx];
+      const allBtns = document.querySelectorAll('#choicesList .choice-btn');
+      const coachBox = document.getElementById('coachBox');
+      const coachHeading = document.getElementById('coachHeading');
+      const coachBody = document.getElementById('coachBody');
+      const coachRuleDetail = document.getElementById('coachRuleDetail');
 
-      const q = deck[currentIdx];
-      const buttons = document.querySelectorAll('.option-btn');
-      buttons.forEach((b) => (b.disabled = true));
+      itemAttemptCount += 1;
+      const isCorrect = chosenIdx === item.answer;
 
-      answeredCount += 1;
-      const isRight = chosenIdx === q.answer;
-      buttons[q.answer].classList.add('correct');
-
-      const banner = document.getElementById('feedbackBanner');
-      const title = document.getElementById('feedbackTitle');
-      const text = document.getElementById('feedbackText');
-      banner.classList.remove('hidden', 'ok', 'bad');
-
-      if (isRight) {
-        correctCount += 1;
-        streak += 1;
-        if (streak > bestStreak) bestStreak = streak;
-        const speedBonus = timeLeft * 5;
-        const streakBonus = streak >= 3 ? 50 : 0;
-        const earned = 100 + speedBonus + streakBonus;
-        score += earned;
-        sfx.playCorrect(streak);
-
-        banner.classList.add('ok');
-        title.textContent = `✅ Correct! +${earned} pts${streak >= 3 ? ` (${streak}x Streak!)` : ''}`;
-        text.textContent = q.explanation;
-      } else {
-        buttons[chosenIdx].classList.add('wrong');
-        streak = 0;
-        sfx.playWrong();
-        const qBox = document.getElementById('questionBox');
-        qBox.classList.remove('shake');
-        void qBox.offsetWidth;
-        qBox.classList.add('shake');
-
-        missedLog.push({
-          standard: q.standard,
-          sentence: q.sentence.replace(/<[^>]+>/g, ''),
-          chosen: q.options[chosenIdx],
-          correct: q.options[q.answer],
-          explanation: q.explanation,
-        });
-
-        banner.classList.add('bad');
-        title.textContent = '❌ Not Quite — Check the Rule';
-        text.textContent = q.explanation;
+      // Record first-try outcome once per item
+      if (itemAttemptCount === 1) {
+        const prev = progress.attempts[item.id] || { firstTryCorrect: false, misses: 0 };
+        progress.attempts[item.id] = {
+          firstTryCorrect: isCorrect,
+          misses: isCorrect ? prev.misses : prev.misses + 1
+        };
+        if (!isCorrect && !progress.flaggedIds.includes(item.id)) {
+          progress.flaggedIds.push(item.id);
+        } else if (isCorrect && practiceFilter === 'RETEACH') {
+          progress.flaggedIds = progress.flaggedIds.filter((id) => id !== item.id);
+        }
+        saveProgress();
       }
 
-      updateHud();
-      document.getElementById('btnHint').disabled = true;
-      const btnNext = document.getElementById('btnNext');
-      btnNext.textContent =
-        currentIdx + 1 >= deck.length ? '🏆 See Final Scoreboard' : 'Next Question ➔';
-      btnNext.classList.remove('hidden');
+      if (isCorrect) {
+        itemResolved = true;
+        allBtns.forEach((b) => (b.disabled = true));
+        clickedBtn.classList.add('is-correct');
+
+        if (practiceFilter === 'RETEACH') {
+          progress.flaggedIds = progress.flaggedIds.filter((id) => id !== item.id);
+          saveProgress();
+        }
+
+        coachBox.classList.remove('hidden', 'retry', 'reteach');
+        coachBox.classList.add('mastered');
+        coachHeading.textContent =
+          itemAttemptCount === 1
+            ? '✅ Correct on the First Try!'
+            : '✅ Nice Adjustment — You Got It on Try #2!';
+        coachBody.textContent = item.explanation;
+        coachRuleDetail.classList.add('hidden');
+        return;
+      }
+
+      // First try missed -> Give coaching hint and allow Try #2
+      if (itemAttemptCount === 1) {
+        clickedBtn.disabled = true;
+        clickedBtn.classList.add('is-retry-wrong');
+
+        coachBox.classList.remove('hidden', 'mastered', 'reteach');
+        coachBox.classList.add('retry');
+        coachHeading.textContent = '💡 Not Quite — Use This Clue and Try Again';
+        coachBody.textContent = item.hint;
+        coachRuleDetail.classList.add('hidden');
+        return;
+      }
+
+      // Second try missed -> Reveal answer + full reteaching explanation
+      itemResolved = true;
+      allBtns.forEach((b) => (b.disabled = true));
+      clickedBtn.classList.add('is-final-wrong');
+      allBtns[item.answer].classList.add('is-correct');
+
+      const lesson = getMatchingAnchorRule(item.standard);
+      coachBox.classList.remove('hidden', 'retry', 'mastered');
+      coachBox.classList.add('reteach');
+      coachHeading.textContent = '📘 Reteach & Review the Rule';
+      coachBody.innerHTML = `<strong>Why the highlighted option works:</strong> ${item.explanation}`;
+      coachRuleDetail.classList.remove('hidden');
+      coachRuleDetail.innerHTML = `<strong>Standard Anchor (${lesson.code}):</strong> ${lesson.rule}`;
     }
 
-    function handleTimeout() {
-      if (locked) return;
-      locked = true;
-      const q = deck[currentIdx];
-      const buttons = document.querySelectorAll('.option-btn');
-      buttons.forEach((b) => (b.disabled = true));
-      buttons[q.answer].classList.add('correct');
+    document.getElementById('btnToggleRule').addEventListener('click', () => {
+      const drawer = document.getElementById('ruleHelperDrawer');
+      drawer.classList.toggle('hidden');
+    });
 
-      answeredCount += 1;
-      streak = 0;
-      sfx.playWrong();
+    document.getElementById('btnPrevItem').addEventListener('click', () => {
+      if (practiceIdx > 0) {
+        practiceIdx -= 1;
+        renderPracticeItem();
+      }
+    });
 
-      missedLog.push({
-        standard: q.standard,
-        sentence: q.sentence.replace(/<[^>]+>/g, ''),
-        chosen: '(Time Expired)',
-        correct: q.options[q.answer],
-        explanation: q.explanation,
+    document.getElementById('btnNextItem').addEventListener('click', () => {
+      if (practiceIdx + 1 < practiceQueue.length) {
+        practiceIdx += 1;
+        renderPracticeItem();
+      } else {
+        switchTab('reteach');
+      }
+    });
+
+    // =========================================================================
+    // TAB 3: MASTERY & RETEACHING DASHBOARD
+    // =========================================================================
+    function renderReteachReport() {
+      const grid = document.getElementById('masteryGrid');
+      grid.innerHTML = '';
+
+      const categories = [
+        { code: '6.W.6-PRO', title: '6.W.6 · Pronouns' },
+        { code: '6.W.6-SEN', title: '6.W.6 · Sentence Types' },
+        { code: '6.W.7-NON', title: '6.W.7 · Commas & Dashes' },
+        { code: '6.W.7-CON', title: '6.W.7 · Semicolons & Usage' }
+      ];
+
+      categories.forEach((cat) => {
+        const catItems = QUESTION_BANK.filter((q) => q.standard === cat.code);
+        const attempted = catItems.filter((q) => progress.attempts[q.id]);
+        const mastered = attempted.filter((q) => progress.attempts[q.id].firstTryCorrect);
+        const pct = attempted.length === 0 ? '—' : `${Math.round((mastered.length / attempted.length) * 100)}%`;
+
+        const card = document.createElement('div');
+        card.className = 'mastery-card';
+        card.innerHTML = `
+          <div class="std-tag">${cat.title}</div>
+          <div class="mastery-pct">${pct}</div>
+          <div class="mastery-sub">${mastered.length} of ${attempted.length} attempted mastered on 1st try (${catItems.length} total)</div>
+        `;
+        grid.appendChild(card);
       });
 
-      const banner = document.getElementById('feedbackBanner');
-      banner.classList.remove('hidden', 'ok', 'bad');
-      banner.classList.add('bad');
-      document.getElementById('feedbackTitle').textContent = '⏰ Time Expired!';
-      document.getElementById('feedbackText').textContent = q.explanation;
+      const flaggedItems = QUESTION_BANK.filter((q) => progress.flaggedIds.includes(q.id));
+      document.getElementById('reteachListCount').textContent = flaggedItems.length;
 
-      updateHud();
-      document.getElementById('btnHint').disabled = true;
-      const btnNext = document.getElementById('btnNext');
-      btnNext.textContent =
-        currentIdx + 1 >= deck.length ? '🏆 See Final Scoreboard' : 'Next Question ➔';
-      btnNext.classList.remove('hidden');
-    }
+      const btnStartReteach = document.getElementById('btnStartReteachSession');
+      btnStartReteach.classList.toggle('hidden', flaggedItems.length === 0);
 
-    document.getElementById('btnHint').addEventListener('click', () => {
-      if (locked || hintsLeft <= 0) return;
-      hintsLeft -= 1;
-      const q = deck[currentIdx];
-      const hintBox = document.getElementById('hintBox');
-      hintBox.textContent = `💡 Grammar Clue: ${q.hint}`;
-      hintBox.classList.remove('hidden');
-      const btnHint = document.getElementById('btnHint');
-      btnHint.disabled = true;
-      btnHint.textContent = `💡 Hint Used (${hintsLeft} left)`;
-    });
+      const container = document.getElementById('reteachListContainer');
+      container.innerHTML = '';
 
-    document.getElementById('btnNext').addEventListener('click', () => {
-      currentIdx += 1;
-      if (currentIdx >= deck.length) {
-        showResults();
-      } else {
-        renderQuestion();
+      if (flaggedItems.length === 0) {
+        container.innerHTML = `
+          <div class="guide-intro" style="background: var(--emerald-light); border-color: var(--emerald-border); color: #14532d;">
+            No items are currently flagged for reteaching. Complete items in <strong>Guided Practice</strong> to build your personalized mastery report.
+          </div>
+        `;
+        return;
       }
+
+      flaggedItems.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'missed-card';
+        div.innerHTML = `
+          <div style="font-weight: 800; font-size: 12px; color: var(--rose); margin-bottom: 4px;">${item.label}</div>
+          <div style="font-weight: 600; margin-bottom: 6px;">${item.sentence.replace(/<[^>]+>/g, '')}</div>
+          <div style="color: #14532d; margin-bottom: 4px;"><strong>Correct Answer:</strong> ${item.options[item.answer]}</div>
+          <div style="font-size: 13px; color: var(--slate);"><strong>Rule Explanation:</strong> ${item.explanation}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById('btnStartReteachSession').addEventListener('click', () => {
+      practiceFilter = 'RETEACH';
+      syncPracticeFilterPills();
+      buildPracticeQueue('RETEACH');
+      switchTab('practice');
     });
 
-    function showResults() {
-      stopTimer();
-      sfx.playFinish();
-      screenPlay.classList.add('hidden');
-      screenResults.classList.remove('hidden');
+    // Header Actions
+    document.getElementById('btnPrintGuide').addEventListener('click', () => {
+      switchTab('study');
+      setTimeout(() => window.print(), 100);
+    });
 
-      const acc = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
-      let rank = 'GRAMMAR CONTENDER';
-      if (acc >= 92) rank = '🏆 ILEARN GRAMMAR GRAND CHAMPION';
-      else if (acc >= 80) rank = '⭐ HONOR ROLL EDITOR';
-      else if (acc >= 65) rank = '📘 RISING SYNTAX SCHOLAR';
-
-      document.getElementById('resultRank').textContent = rank;
-      document.getElementById('resultHeadline').textContent = `${playerName} Finished the Gauntlet!`;
-      document.getElementById('resScore').textContent = score;
-      document.getElementById('resCorrect').textContent = `${correctCount}/${deck.length}`;
-      document.getElementById('resAccuracy').textContent = `${acc}%`;
-      document.getElementById('resStreak').textContent = bestStreak;
-
-      const missedContainer = document.getElementById('missedContainer');
-      missedContainer.innerHTML = '';
-      if (missedLog.length > 0) {
-        missedContainer.classList.remove('hidden');
-        const heading = document.createElement('div');
-        heading.style.fontWeight = '900';
-        heading.style.color = '#fda4af';
-        heading.style.marginBottom = '4px';
-        heading.textContent = `Review Missed Items (${missedLog.length}):`;
-        missedContainer.appendChild(heading);
-
-        missedLog.forEach((m) => {
-          const item = document.createElement('div');
-          item.className = 'review-item';
-          item.innerHTML = `
-            <div style="font-weight:800; color:#facc15; font-size:11px; margin-bottom:4px;">${m.standard}</div>
-            <div style="margin-bottom:4px;">${m.sentence}</div>
-            <div style="color:#fda4af;">Your Pick: <strong>${m.chosen}</strong> · Correct: <strong style="color:#6ee7b7;">${m.correct}</strong></div>
-            <div style="color:#cbd5e1; font-size:12.5px; margin-top:4px;">${m.explanation}</div>
-          `;
-          missedContainer.appendChild(item);
-        });
-      } else {
-        missedContainer.classList.add('hidden');
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      progress = { attempts: {}, flaggedIds: [] };
+      saveProgress();
+      if (practiceFilter === 'RETEACH') {
+        practiceFilter = 'ALL';
+        syncPracticeFilterPills();
       }
-    }
-
-    function startGame() {
-      const rawName = document.getElementById('playerNameInput').value.trim();
-      playerName = rawName || 'Challenger';
-      deck = buildDeck(selectedFilter);
-      currentIdx = 0;
-      score = 0;
-      streak = 0;
-      bestStreak = 0;
-      correctCount = 0;
-      answeredCount = 0;
-      hintsLeft = 3;
-      missedLog = [];
-      updateHud();
-
-      screenStart.classList.add('hidden');
-      screenResults.classList.add('hidden');
-      screenPlay.classList.remove('hidden');
-      renderQuestion();
-    }
-
-    document.getElementById('btnStart').addEventListener('click', startGame);
-    document.getElementById('btnPlayAgain').addEventListener('click', () => {
-      screenResults.classList.add('hidden');
-      screenStart.classList.remove('hidden');
+      buildPracticeQueue(practiceFilter);
+      if (activeTab === 'practice') renderPracticeItem();
+      if (activeTab === 'reteach') renderReteachReport();
     });
+
+    // Initial Render
+    updateBadges();
+    renderStudyGuide();
   </script>
 </body>
 </html>
